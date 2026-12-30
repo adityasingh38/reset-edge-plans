@@ -79,21 +79,20 @@
     border-radius: 12px;
     overflow: hidden;
     background: var(--purple);
-    margin-bottom: 32px;
+    margin-bottom: 24px;
     box-shadow: 0 4px 18px rgba(142, 101, 231, 0.12);
   }
   .banner img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+    max-height: 180px;
+    object-fit: contain;
+    background: var(--purple);
   }
   @media (min-width: 768px) {
     .banner img {
-      max-height: 420px;
-      object-fit: contain;
-      background: var(--purple);
+      max-height: 220px;
     }
   }
 
