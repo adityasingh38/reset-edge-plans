@@ -35,7 +35,7 @@
     z-index: 20;
   }
   .topbar-inner {
-    max-width: 1120px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 12px 24px;
     display: flex;
@@ -68,7 +68,7 @@
 
   /* Main centered storefront wrapper */
   .wrap {
-    max-width: 1120px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 24px 24px 56px;
   }
@@ -106,14 +106,17 @@
     letter-spacing: -0.01em;
   }
 
-  /* Storefront 3-card row (flush with banner width) */
+  /* Storefront 4-card row (flush with banner width) */
   .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
     align-items: stretch;
   }
-  @media (max-width: 860px) {
+  @media (max-width: 1100px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
     .cards { grid-template-columns: 1fr; }
   }
   .card {
@@ -314,7 +317,28 @@
         <a class="buy-btn" href="https://tagmango.app/2308474628" target="_blank" rel="noopener">Buy now</a>
       </div>
 
-      <!-- Card 2: ₹4,999 -->
+      <!-- Card 2: ₹2,500 -->
+      <div class="card">
+        <div class="thumb">
+          <img src="https://tagmango.com/publicassets/-resetedgetagmango-3-a42a74d5109ab97758397445637a455f.png" alt="Launch Your Career: Your Guide to Getting Shortlisted, Acing Interviews and Thriving at Work">
+        </div>
+        <div class="card-title">Launch Your Career: Your Guide to Getting Shortlisted, Acing Interviews and Thriving at Work</div>
+        <div class="card-price-row">
+          <span class="card-price">&#8377;2,500</span>
+          <span class="card-term">one-time &middot; self-paced</span>
+        </div>
+        <ul class="card-features">
+          <li><span class="chk">&#10003;</span><span><strong>3 self-paced modules:</strong> Personal Brand, Win the Interview &amp; First 100 Days</span></li>
+          <li><span class="chk">&#10003;</span><span>Resume, portfolio, cold outreach &amp; stress-management templates</span></li>
+          <li><span class="chk">&#10003;</span><span>Leader Insight Series talks &amp; workshops</span></li>
+          <li><span class="chk">&#10003;</span><span>Lifelong Re:Set alumni community access</span></li>
+          <li class="dim"><span class="cross">&times;</span><span>No live coaching, mock interview, or simulation</span></li>
+        </ul>
+        <div class="card-foot-note">Upgrade to &#8377;4,999 or &#8377;9,999 anytime by paying only the difference.</div>
+        <a class="buy-btn" href="https://tagmango.app/dfa5708c1d" target="_blank" rel="noopener">Buy now</a>
+      </div>
+
+      <!-- Card 3: ₹4,999 -->
       <div class="card">
         <div class="thumb">
           <img src="https://tagmango.com/publicassets/-resetedgestandard-f85bd0458e800fb122775703ad2b0784.png" alt="Re:Set Edge Standard">
@@ -335,7 +359,7 @@
         <a class="buy-btn" href="https://tagmango.app/b6f4a06b1d" target="_blank" rel="noopener">Buy now</a>
       </div>
 
-      <!-- Card 3: ₹9,999 -->
+      <!-- Card 4: ₹9,999 -->
       <div class="card featured">
         <div class="thumb">
           <img src="https://tagmango.com/publicassets/-resetedgepremium-874982943e40dc165824d94d436c5079.png" alt="Re:Set Edge Premium">
