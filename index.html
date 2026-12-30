@@ -3,504 +3,478 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Re:Set Edge — Choose Your Plan</title>
+<title>Aakanksha Tangri &middot; Re:Set Edge</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238E65E7'/%3E%3Ctext x='50%25' y='57%25' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3ere:%3C/text%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --navy: #143758;
-    --navy-dark: #0e2840;
-    --amber: #e8a328;
-    --amber-soft: #fef7e8;
-    --ink: #1e293b;
-    --muted: #64748b;
-    --line: #e2e8f0;
-    --bg: #f8fafc;
+    --orange: #F2962C;
+    --orange-hover: #e08319;
+    --purple: #8E65E7;
+    --purple-soft: #f5f1fd;
+    --ink: #111827;
+    --body: #374151;
+    --muted: #6b7280;
+    --line: #e5e7eb;
     --white: #ffffff;
   }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     color: var(--ink);
-    background: var(--bg);
-    line-height: 1.55;
+    background: var(--white);
+    line-height: 1.5;
   }
   a { text-decoration: none; color: inherit; }
 
-  /* Header */
-  .nav {
+  /* Minimal white Storefront top bar */
+  .topbar {
     background: var(--white);
     border-bottom: 1px solid var(--line);
-    padding: 16px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1160px;
-    margin: 0 auto;
+    position: sticky;
+    top: 0;
+    z-index: 20;
   }
-  .nav-wrap { background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
-  .brand { font-size: 20px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
-  .nav-cta {
-    background: var(--navy);
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .creator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--purple);
     color: var(--white);
-    padding: 9px 18px;
-    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+  .creator-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .nav-links {
+    display: flex;
+    gap: 20px;
     font-size: 14px;
     font-weight: 600;
+    color: var(--muted);
   }
-  .nav-cta:hover { background: var(--navy-dark); }
-
-  /* Hero */
-  .hero {
-    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 70%, #1d4c77 100%);
-    color: var(--white);
-    text-align: center;
-    padding: 64px 24px 56px;
-  }
-  .hero-badge {
-    display: inline-block;
-    background: rgba(232,163,40,0.18);
-    border: 1px solid rgba(232,163,40,0.55);
-    color: #fde68a;
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-  .hero h1 {
-    font-size: clamp(28px, 4.2vw, 44px);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    max-width: 780px;
-    margin: 0 auto 14px;
-  }
-  .hero p {
-    font-size: 17px;
-    color: #dce6f0;
-    max-width: 640px;
-    margin: 0 auto 26px;
-  }
-  .hero-note {
-    font-size: 13px;
-    color: #cbd5e1;
+  .nav-links a:hover { color: var(--ink); }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
   }
 
-  /* Container */
-  .container {
-    max-width: 1160px;
+  /* Main centered storefront wrapper */
+  .wrap {
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 48px 20px;
+    padding: 24px 24px 0;
   }
-  .section-head {
-    text-align: center;
-    margin-bottom: 34px;
-  }
-  .section-head h2 {
-    font-size: 28px;
-    font-weight: 800;
-    color: var(--navy);
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
-  .section-head p { color: var(--muted); font-size: 15px; }
 
-  /* Pricing Cards */
-  .grid {
+  /* Exact purple Storefront banner */
+  .banner {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--purple);
+    margin-bottom: 36px;
+    box-shadow: 0 4px 18px rgba(142, 101, 231, 0.12);
+  }
+  .banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  @media (min-width: 768px) {
+    .banner img {
+      max-height: 460px;
+      object-fit: contain;
+      background: var(--purple);
+    }
+  }
+
+  /* Section heading */
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+  }
+  .section-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: -12px;
+    margin-bottom: 20px;
+  }
+
+  /* Storefront 3-card row (flush with banner width!) */
+  .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     align-items: stretch;
   }
-  @media (max-width: 860px) {
-    .grid { grid-template-columns: 1fr; }
+  @media (max-width: 820px) {
+    .cards { grid-template-columns: 1fr; }
   }
   .card {
     background: var(--white);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 26px 22px;
+    border-radius: 10px;
+    padding: 12px 12px 16px;
     display: flex;
     flex-direction: column;
-    position: relative;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
   }
-  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(14,40,64,0.08); }
-  .card.limited { border-style: dashed; border-color: #94a3b8; }
-  .card.featured {
-    border: 2px solid var(--navy);
-    box-shadow: 0 14px 36px rgba(20,55,88,0.14);
-    transform: translateY(-6px);
+  .card:hover {
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+    transform: translateY(-2px);
   }
-  .card.featured:hover { transform: translateY(-8px); }
-  .pill {
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--navy);
-    color: var(--white);
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 4px 12px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .pill.amber { background: var(--amber); color: var(--navy-dark); }
-  .tier-label {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .tier-name {
-    font-size: 19px;
-    font-weight: 800;
-    color: var(--navy);
-    margin-bottom: 10px;
-    line-height: 1.25;
-  }
-  .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
-  .price { font-size: 32px; font-weight: 800; color: var(--navy-dark); letter-spacing: -0.02em; }
-  .price-sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
-  .card-desc { font-size: 13.5px; color: #475569; margin-bottom: 18px; min-height: 42px; }
-  .features { list-style: none; margin-bottom: 24px; flex: 1; }
-  .features li {
-    font-size: 13.5px;
-    color: var(--ink);
-    padding: 6px 0;
-    display: flex;
-    gap: 8px;
-    align-items: flex-start;
-    border-bottom: 1px solid #f1f5f9;
-  }
-  .features li:last-child { border-bottom: none; }
-  .check { color: #0f766e; font-weight: 800; flex-shrink: 0; }
-  .miss { color: #94a3b8; font-weight: 700; flex-shrink: 0; }
-  .features li.dim { color: #94a3b8; text-decoration: line-through; }
-
-  .btn {
-    display: block;
-    text-align: center;
-    padding: 12px 16px;
+  .thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
     border-radius: 8px;
-    font-weight: 700;
-    font-size: 14px;
-    transition: background 0.15s ease;
+    overflow: hidden;
+    background: #f3f4f6;
+    margin-bottom: 14px;
   }
-  .btn-outline { border: 1.5px solid var(--navy); color: var(--navy); background: var(--white); }
-  .btn-outline:hover { background: #f1f5f9; }
-  .btn-primary { background: var(--navy); color: var(--white); }
-  .btn-primary:hover { background: var(--navy-dark); }
-  .btn-amber { background: var(--amber); color: var(--navy-dark); }
-  .btn-amber:hover { background: #d4901d; }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.38;
+    margin-bottom: 8px;
+    padding: 0 4px;
+  }
+  .card-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+    padding: 0 4px;
+  }
+  .card-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    padding: 0 4px;
+    flex: 1;
+  }
+  .buy-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--orange);
+    background: var(--white);
+    color: var(--orange);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .buy-btn:hover {
+    background: var(--orange);
+    color: var(--white);
+  }
+  .card.featured .buy-btn {
+    background: var(--orange);
+    color: var(--white);
+  }
+  .card.featured .buy-btn:hover {
+    background: var(--orange-hover);
+    border-color: var(--orange-hover);
+  }
 
   /* Upgrade bar */
   .upgrade-note {
-    margin-top: 28px;
-    background: var(--amber-soft);
-    border: 1px solid #f3d9a4;
-    border-left: 4px solid var(--amber);
+    margin-top: 22px;
+    background: var(--purple-soft);
+    border: 1px solid #dfd3fa;
+    border-left: 4px solid var(--purple);
     border-radius: 8px;
-    padding: 16px 20px;
-    font-size: 14px;
-    color: var(--ink);
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: var(--body);
   }
-  .upgrade-note strong { color: var(--navy); }
+  .upgrade-note strong { color: var(--ink); }
+
+  /* Sections below cards */
+  .block {
+    margin-top: 48px;
+  }
 
   /* Comparison Table */
-  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  .table-wrap { overflow-x: auto; }
   table {
     width: 100%;
     border-collapse: collapse;
-    background: var(--white);
+    border: 1px solid var(--line);
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid var(--line);
     font-size: 14px;
+    background: var(--white);
   }
   thead th {
-    background: #f1f5f9;
-    color: var(--navy);
-    padding: 14px 12px;
+    background: #f9fafb;
+    color: var(--ink);
+    padding: 13px 12px;
     text-align: center;
-    font-weight: 800;
+    font-weight: 700;
     border-bottom: 1px solid var(--line);
   }
-  thead th:first-child { text-align: left; width: 38%; }
-  thead th.col-best { background: var(--navy); color: var(--white); }
-  tbody td {
-    padding: 12px;
-    text-align: center;
-    border-bottom: 1px solid #f1f5f9;
+  thead th:first-child { text-align: left; width: 42%; }
+  thead th.best-col {
+    background: var(--purple);
+    color: var(--white);
   }
-  tbody td:first-child { text-align: left; font-weight: 500; }
-  tbody td.col-best { background: #f8fafc; font-weight: 700; color: var(--navy); }
+  tbody td {
+    padding: 11px 12px;
+    text-align: center;
+    border-bottom: 1px solid #f3f4f6;
+    color: var(--body);
+  }
+  tbody td:first-child { text-align: left; font-weight: 500; color: var(--ink); }
+  tbody td.best-col { background: #faf8ff; font-weight: 700; color: var(--ink); }
   tbody tr:last-child td { border-bottom: none; }
 
-  /* Package Details */
+  /* What's Inside cards */
   .details-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    gap: 20px;
   }
-  @media (max-width: 860px) {
+  @media (max-width: 820px) {
     .details-grid { grid-template-columns: 1fr; }
   }
   .detail-card {
-    background: var(--white);
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 22px;
-  }
-  .detail-card.best { border: 2px solid var(--navy); }
-  .detail-card h3 {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--navy);
-    margin-bottom: 4px;
-  }
-  .detail-card .dprice {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-  .detail-card ul {
-    list-style: none;
-    font-size: 13.5px;
-    color: #334155;
-  }
-  .detail-card li {
-    padding: 5px 0;
-    border-bottom: 1px solid #f1f5f9;
-  }
-  .detail-card li:last-child { border-bottom: none; }
-  .detail-card li strong { color: var(--navy-dark); }
-
-  /* About Section */
-  .about {
+    padding: 20px;
     background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 36px;
-    max-width: 880px;
-    margin: 0 auto;
   }
-  .about h2 { font-size: 24px; color: var(--navy); margin-bottom: 12px; }
-  .about p { font-size: 15px; color: #334155; line-height: 1.7; margin-bottom: 14px; }
-  .about .sign { font-weight: 800; color: var(--navy); font-size: 16px; margin-bottom: 0; }
+  .detail-card.best { border: 1.5px solid var(--purple); }
+  .detail-card h3 { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .detail-card .dprice { font-size: 13px; font-weight: 600; color: var(--orange); margin-bottom: 12px; }
+  .detail-card ul { list-style: none; font-size: 13.5px; color: var(--body); }
+  .detail-card li { padding: 6px 0; border-bottom: 1px solid #f3f4f6; }
+  .detail-card li:last-child { border-bottom: none; }
+  .detail-card li strong { color: var(--ink); }
+
+  /* About */
+  .about {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 30px;
+    background: #fafafa;
+  }
+  .about h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .about p { font-size: 14.5px; color: var(--body); line-height: 1.7; margin-bottom: 12px; }
+  .about .sign { font-weight: 700; color: var(--ink); margin-bottom: 0; }
 
   /* FAQ */
-  .faq { max-width: 880px; margin: 0 auto; }
   details {
-    background: var(--white);
     border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 14px 18px;
+    padding: 13px 16px;
     margin-bottom: 10px;
+    background: var(--white);
   }
-  summary { font-weight: 700; color: var(--navy); cursor: pointer; font-size: 15px; }
-  details p { margin-top: 8px; font-size: 14px; color: #475569; }
+  summary { font-weight: 600; font-size: 14.5px; color: var(--ink); cursor: pointer; }
+  details p { margin-top: 8px; font-size: 13.5px; color: var(--body); }
 
   footer {
+    margin-top: 52px;
+    padding: 24px;
     text-align: center;
-    padding: 28px 20px;
     font-size: 13px;
     color: var(--muted);
     border-top: 1px solid var(--line);
     background: var(--white);
-    margin-top: 40px;
   }
 </style>
 </head>
 <body>
 
-<div class="nav-wrap">
-  <div class="nav">
-    <div class="brand">Re:Set Edge</div>
-    <a class="nav-cta" href="#plans">Compare Plans</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="creator" href="#">
+      <div class="avatar">re:</div>
+      <span class="creator-name">Aakanksha Tangri</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#plans">Plans</a>
+      <a href="#compare">Compare</a>
+      <a href="#details">What&rsquo;s Inside</a>
+      <a href="#about">About</a>
+    </nav>
   </div>
-</div>
+</header>
 
-<section class="hero">
-  <div class="hero-badge">Career Readiness for UG, MBA &amp; PG Students</div>
-  <h1>Stop Guessing. Get Hire-Ready.</h1>
-  <p>From fixing your resume and acing interviews to surviving your first 100 days at work — choose the level of support that fits where you are right now.</p>
-  <div class="hero-note">One-time payment &middot; Lifetime access to Core modules &middot; Upgrade anytime by paying only the difference</div>
-</section>
-
-<section class="container" id="plans">
-  <div class="section-head">
-    <h2>Choose Your Plan</h2>
-    <p>Start with quick 1:1 clarity or go all-in on full placement preparation.</p>
+<main class="wrap">
+  <!-- Exact Storefront Banner -->
+  <div class="banner">
+    <img src="https://tagmango.com/assets/tagmango_banner_16x9-1aadd35ac32d5bb1515967034e0b45b6.png" alt="Building Future-Ready Careers, Leaders, and Workplaces — yourdailyreset.com">
   </div>
 
-  <div class="grid">
-    <!-- ₹750 -->
-    <div class="card limited">
-      <div class="pill amber">Limited Period</div>
-      <div class="tier-label">Entry Diagnostic</div>
-      <div class="tier-name">Your Career Reset</div>
-      <div class="price-row"><span class="price">₹750</span></div>
-      <div class="price-sub">One-time &middot; First come, first served</div>
-      <p class="card-desc">Two focused 15-minute 1:1 calls to unblock your resume, application, or career direction.</p>
-      <ul class="features">
-        <li><span class="check">&#10003;</span> Call 1: Resume, application or career focus</li>
-        <li><span class="check">&#10003;</span> Call 2: Review progress &amp; next steps</li>
-        <li class="dim"><span class="miss">&times;</span> Full 3 Re:Set Edge modules</li>
-        <li class="dim"><span class="miss">&times;</span> Mock interview &amp; feedback</li>
-        <li class="dim"><span class="miss">&times;</span> First Job Simulation</li>
-      </ul>
-      <!-- Replace href with exact TagMango checkout URL for mango id: 6b24c4d7c0ade30068a5a173 -->
-      <a class="btn btn-outline" data-mango-id="6b24c4d7c0ade30068a5a173" href="https://tagmango.app/2308474628" target="_blank" rel="noopener">Book ₹750 Calls</a>
+  <!-- Exact Storefront 3-Card Row -->
+  <section id="plans">
+    <h1 class="section-title">Choose Your Plan</h1>
+    <div class="cards">
+      <div class="card">
+        <div class="thumb">
+          <img src="https://tagmango.com/publicassets/-bd6e0c4e-91f7-4e21-9bb3-0dcceb2903b6-1b10fe610bc39e787a1fce0f3bf69e18.jpg" alt="Your Career Reset - 1:1 Help with Resumes, Applications & Career Direction">
+        </div>
+        <div class="card-title">Your Career Reset - 1:1 Help with Resumes, Applications &amp; Career Direction</div>
+        <div class="card-price">&#8377;750</div>
+        <div class="card-note">Limited period &middot; Two 15-min 1:1 calls</div>
+        <a class="buy-btn" href="https://tagmango.app/2308474628" target="_blank" rel="noopener">Buy now</a>
+      </div>
+
+      <div class="card">
+        <div class="thumb">
+          <img src="https://tagmango.com/publicassets/-resetedgestandard-f85bd0458e800fb122775703ad2b0784.png" alt="Re:Set Edge Standard">
+        </div>
+        <div class="card-title">Re:Set Edge Standard</div>
+        <div class="card-price">&#8377;4,999</div>
+        <div class="card-note">One-time &middot; Lifetime Core + 1 live cohort</div>
+        <a class="buy-btn" href="https://tagmango.app/b6f4a06b1d" target="_blank" rel="noopener">Buy now</a>
+      </div>
+
+      <div class="card featured">
+        <div class="thumb">
+          <img src="https://tagmango.com/publicassets/-resetedgepremium-874982943e40dc165824d94d436c5079.png" alt="Re:Set Edge Premium">
+        </div>
+        <div class="card-title">Re:Set Edge Premium</div>
+        <div class="card-price">&#8377;9,999</div>
+        <div class="card-note">Best value &middot; Simulation, 1:1 &amp; employer access</div>
+        <a class="buy-btn" href="https://tagmango.app/6e685740ba" target="_blank" rel="noopener">Buy now</a>
+      </div>
     </div>
 
-    <!-- ₹4,999 -->
-    <div class="card">
-      <div class="tier-label">Practice &amp; Feedback</div>
-      <div class="tier-name">Re:Set Edge: Mock Lab</div>
-      <div class="price-row"><span class="price">₹4,999</span></div>
-      <div class="price-sub">One-time &middot; Live items cover 1 cohort</div>
-      <p class="card-desc">The full course plus live group coaching, a CV checklist, and a video mock interview.</p>
-      <ul class="features">
-        <li><span class="check">&#10003;</span> All 3 modules + templates + certificate</li>
-        <li><span class="check">&#10003;</span> Live group coaching sessions</li>
-        <li><span class="check">&#10003;</span> 1 async CV checklist review</li>
-        <li><span class="check">&#10003;</span> Mock interview with video feedback</li>
-        <li class="dim"><span class="miss">&times;</span> First Job Simulation &amp; 1:1 reviews</li>
-      </ul>
-      <!-- Replace href with exact TagMango checkout URL for mango id: 6b3499c9266ecaf23d8828cf -->
-      <a class="btn btn-primary" data-mango-id="6b3499c9266ecaf23d8828cf" href="https://tagmango.app/b6f4a06b1d" target="_blank" rel="noopener">Enroll &mdash; ₹4,999</a>
+    <div class="upgrade-note">
+      <strong>Upgrade anytime without paying twice:</strong> Start with <strong>&#8377;4,999</strong> and move to <strong>&#8377;9,999</strong> later by paying only the &#8377;5,000 difference. <em>Note: The &#8377;750 diagnostic calls are a separate limited-period offer and are not bundled inside &#8377;9,999.</em>
     </div>
+  </section>
 
-    <!-- ₹9,999 -->
-    <div class="card featured">
-      <div class="pill">Most Popular &middot; Best Value</div>
-      <div class="tier-label">Complete Programme</div>
-      <div class="tier-name">Re:Set Edge: Full Sprint</div>
-      <div class="price-row"><span class="price">₹9,999</span></div>
-      <div class="price-sub">One-time &middot; Live items cover 1 cohort</div>
-      <p class="card-desc">Our complete placement &amp; workplace sprint with live simulation, 1:1 feedback, and employer access.</p>
-      <ul class="features">
-        <li><span class="check">&#10003;</span> Everything in ₹4,999 (lifetime Core)</li>
-        <li><span class="check">&#10003;</span> <strong>The First Job Simulation</strong> + scorecard</li>
-        <li><span class="check">&#10003;</span> 1:1 support &amp; full resume reviews</li>
-        <li><span class="check">&#10003;</span> Accountability pods</li>
-        <li><span class="check">&#10003;</span> Priority employer network access</li>
-      </ul>
-      <!-- Replace href with exact TagMango checkout URL for mango id: 6b349e811b37e1d347e4b3fd -->
-      <a class="btn btn-amber" data-mango-id="6b349e811b37e1d347e4b3fd" href="https://tagmango.app/6e685740ba" target="_blank" rel="noopener">Enroll Now &mdash; ₹9,999</a>
+  <!-- Full Comparison Table -->
+  <section class="block" id="compare">
+    <h2 class="section-title">Side-by-Side Comparison</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>What Is Included</th>
+            <th>&#8377;750</th>
+            <th>&#8377;4,999</th>
+            <th class="best-col">&#8377;9,999 (Best Value)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2 &times; 15-min 1:1 diagnostic calls (limited period)</td><td>&#10003;</td><td></td><td class="best-col"></td></tr>
+          <tr><td>All 3 modules (Brand, Interview, First 100 Days) + templates + certificate</td><td></td><td>&#10003;</td><td class="best-col">&#10003;</td></tr>
+          <tr><td>Industry leader spotlights + alumni community (peer support &amp; job leads)</td><td></td><td>&#10003;</td><td class="best-col">&#10003;</td></tr>
+          <tr><td>Live group coaching + 1 async CV checklist</td><td></td><td>&#10003;</td><td class="best-col">&#10003;</td></tr>
+          <tr><td>Mock interview with detailed video feedback</td><td></td><td>&#10003;</td><td class="best-col">&#10003;</td></tr>
+          <tr><td><strong>The First Job Simulation</strong> (live graded sprint + scorecard)</td><td></td><td></td><td class="best-col">&#10003;</td></tr>
+          <tr><td>1:1 support + full application &amp; resume reviews</td><td></td><td></td><td class="best-col">&#10003;</td></tr>
+          <tr><td>Accountability pods + priority employer network access</td><td></td><td></td><td class="best-col">&#10003;</td></tr>
+        </tbody>
+      </table>
     </div>
-  </div>
+  </section>
 
-  <div class="upgrade-note">
-    <strong>Upgrade without paying twice:</strong> If you start with <strong>₹4,999</strong> and decide to upgrade to <strong>₹9,999</strong> later, you only pay the ₹5,000 difference. <em>Note: The ₹750 diagnostic calls are a separate limited-period offer and are not bundled inside ₹9,999.</em>
-  </div>
-</section>
-
-<section class="container" style="padding-top: 8px;">
-  <div class="section-head">
-    <h2>Side-by-Side Comparison</h2>
-  </div>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>What You Get</th>
-          <th>₹750</th>
-          <th>₹4,999</th>
-          <th class="col-best">₹9,999 (Best Value)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>2 &times; 15-min 1:1 diagnostic calls (limited period)</td><td>&#10003;</td><td></td><td class="col-best"></td></tr>
-        <tr><td>All 3 modules + templates + certificate (lifetime)</td><td></td><td>&#10003;</td><td class="col-best">&#10003;</td></tr>
-        <tr><td>Industry leader spotlights &amp; alumni community</td><td></td><td>&#10003;</td><td class="col-best">&#10003;</td></tr>
-        <tr><td>Live group coaching + 1 async CV checklist</td><td></td><td>&#10003;</td><td class="col-best">&#10003;</td></tr>
-        <tr><td>Mock interview with detailed video feedback</td><td></td><td>&#10003;</td><td class="col-best">&#10003;</td></tr>
-        <tr><td><strong>The First Job Simulation</strong> (live graded sprint + scorecard)</td><td></td><td></td><td class="col-best">&#10003;</td></tr>
-        <tr><td>1:1 support + full application &amp; resume reviews</td><td></td><td></td><td class="col-best">&#10003;</td></tr>
-        <tr><td>Accountability pods + priority employer network</td><td></td><td></td><td class="col-best">&#10003;</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="container" style="padding-top: 8px;">
-  <div class="section-head">
-    <h2>What&rsquo;s Inside Each Package</h2>
-    <p>Clear scope so you know exactly what happens after checkout.</p>
-  </div>
-  <div class="details-grid">
-    <div class="detail-card">
-      <h3>Your Career Reset</h3>
-      <div class="dprice">₹750 &middot; Limited Period &middot; One-Time</div>
-      <ul>
-        <li><strong>Call 1 (15 min, 1:1):</strong> Bring your resume, an open application, or career questions. Leave with clear next steps.</li>
-        <li><strong>Call 2 (15 min, 1:1):</strong> Pick up where you left off to review progress, refine an application, or map what&rsquo;s next.</li>
-        <li><strong>Booking:</strong> Email link sent immediately after payment. First come, first served.</li>
-      </ul>
+  <!-- Full Package Details -->
+  <section class="block" id="details">
+    <h2 class="section-title">What&rsquo;s Inside Each Package</h2>
+    <p class="section-sub">Exact breakdown of what happens right after you enroll.</p>
+    <div class="details-grid">
+      <div class="detail-card">
+        <h3>Your Career Reset</h3>
+        <div class="dprice">&#8377;750 &middot; Limited Period &middot; One-Time</div>
+        <ul>
+          <li><strong>Call 1 (15 min, 1:1):</strong> Bring your resume, an open application, or career questions. Leave with clear next steps.</li>
+          <li><strong>Call 2 (15 min, 1:1):</strong> Pick up where you left off to review progress, refine an application, or map what&rsquo;s next.</li>
+          <li><strong>Booking:</strong> Email link sent immediately after payment. First come, first served.</li>
+        </ul>
+      </div>
+      <div class="detail-card">
+        <h3>Re:Set Edge Standard</h3>
+        <div class="dprice">&#8377;4,999 &middot; One-Time &middot; 1 Live Cohort</div>
+        <ul>
+          <li><strong>3 Core Modules (Lifetime):</strong> Craft Your Personal Brand, Win the Interview, and The First 100 Days &mdash; plus templates &amp; certificate.</li>
+          <li><strong>Community &amp; Spotlights:</strong> Industry leader spotlights plus alumni community for peer support and job leads.</li>
+          <li><strong>Live Practice:</strong> Group coaching sessions, 1 async CV checklist review, and 1 mock interview with detailed video feedback.</li>
+          <li><strong>Upgrade Option:</strong> Move to &#8377;9,999 anytime by paying only the &#8377;5,000 difference.</li>
+        </ul>
+      </div>
+      <div class="detail-card best">
+        <h3>Re:Set Edge Premium</h3>
+        <div class="dprice">&#8377;9,999 &middot; Best Value &middot; One-Time</div>
+        <ul>
+          <li><strong>Everything in &#8377;4,999:</strong> Lifetime Core modules, templates, certificate, spotlights, community, live coaching &amp; video mock interview.</li>
+          <li><strong>The First Job Simulation:</strong> Live graded workplace sprint with vague briefs, curveballs, blunt feedback &amp; scorecard.</li>
+          <li><strong>1:1 Reviews &amp; Support:</strong> Personalised application and resume reviews tailored to the roles you target.</li>
+          <li><strong>Pods &amp; Employer Access:</strong> Small accountability pods plus priority access to Re:Set&rsquo;s employer network.</li>
+        </ul>
+      </div>
     </div>
-    <div class="detail-card">
-      <h3>Re:Set Edge: Mock Lab</h3>
-      <div class="dprice">₹4,999 &middot; One-Time &middot; 1 Live Cohort</div>
-      <ul>
-        <li><strong>3 Core Modules (Lifetime):</strong> Craft Your Personal Brand, Win the Interview, and The First 100 Days &mdash; plus templates &amp; certificate.</li>
-        <li><strong>Community &amp; Spotlights:</strong> Industry leader spotlights plus alumni community for peer support and job leads.</li>
-        <li><strong>Live Practice:</strong> Group coaching sessions, 1 async CV checklist review, and 1 mock interview with detailed video feedback.</li>
-        <li><strong>Upgrade Option:</strong> Move to ₹9,999 anytime by paying only the ₹5,000 difference.</li>
-      </ul>
-    </div>
-    <div class="detail-card best">
-      <h3>Re:Set Edge: Full Sprint</h3>
-      <div class="dprice">₹9,999 &middot; Best Value &middot; One-Time</div>
-      <ul>
-        <li><strong>Everything in ₹4,999:</strong> Lifetime Core modules, templates, certificate, spotlights, community, live coaching &amp; video mock interview.</li>
-        <li><strong>The First Job Simulation:</strong> Live graded workplace sprint with vague briefs, curveballs, blunt feedback &amp; scorecard.</li>
-        <li><strong>1:1 Reviews &amp; Support:</strong> Personalised application and resume reviews tailored to the roles you target.</li>
-        <li><strong>Pods &amp; Employer Access:</strong> Small accountability pods plus priority access to Re:Set&rsquo;s employer network.</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="container" style="padding-top: 8px;">
-  <div class="about">
-    <h2>About Me</h2>
-    <p>I’m a journalist turned entrepreneur and curriculum author, and the founder of Re:Set, a well-being, career-readiness and leadership development organisation. At Re:Set, we work with some of the world’s leading companies and universities to build resilient, mentally fit and future-ready teams and talent. I’m also the author of Inner Edge, India’s first comprehensive mental health and well-being textbook series for Grades 1 to 8. I’m a Forbes Middle East 30 Under 30 honouree, a Raisina Young Fellow and a certified leadership coach to Fortune 500 CEOs. I began my career with VICE News and CNN’s Fareed Zakaria GPS, covering leaders including Barack Obama and Justin Trudeau, and I’m a graduate of Columbia University and the University of Toronto.</p>
-    <p class="sign">Let’s get you hire-ready.</p>
-  </div>
-</section>
+  <!-- About Me -->
+  <section class="block" id="about">
+    <div class="about">
+      <h2>About Me</h2>
+      <p>I&rsquo;m a journalist turned entrepreneur and curriculum author, and the founder of Re:Set, a well-being, career-readiness and leadership development organisation. At Re:Set, we work with some of the world&rsquo;s leading companies and universities to build resilient, mentally fit and future-ready teams and talent. I&rsquo;m also the author of Inner Edge, India&rsquo;s first comprehensive mental health and well-being textbook series for Grades 1 to 8. I&rsquo;m a Forbes Middle East 30 Under 30 honouree, a Raisina Young Fellow and a certified leadership coach to Fortune 500 CEOs. I began my career with VICE News and CNN&rsquo;s Fareed Zakaria GPS, covering leaders including Barack Obama and Justin Trudeau, and I&rsquo;m a graduate of Columbia University and the University of Toronto.</p>
+      <p class="sign">Let&rsquo;s get you hire-ready.</p>
+    </div>
+  </section>
 
-<section class="container" style="padding-top: 8px;">
-  <div class="section-head">
-    <h2>Frequently Asked Questions</h2>
-  </div>
-  <div class="faq">
+  <!-- FAQ -->
+  <section class="block">
+    <h2 class="section-title">Frequently Asked Questions</h2>
     <details>
       <summary>Are these one-time payments or subscriptions?</summary>
       <p>All plans are one-time payments with lifetime access to the self-paced Core modules. Live components (group coaching, mock interview, simulation, and 1:1 reviews) cover 1 cohort.</p>
     </details>
     <details>
-      <summary>What if I buy ₹4,999 first and want to upgrade later?</summary>
-      <p>You only pay the ₹5,000 difference to move to ₹9,999 — never the full price twice. Message us on hello@yourdailyreset.com and we’ll share your upgrade link.</p>
+      <summary>What if I buy &#8377;4,999 first and want to upgrade later?</summary>
+      <p>You only pay the &#8377;5,000 difference to move to &#8377;9,999 &mdash; never the full price twice. Email hello@yourdailyreset.com and we&rsquo;ll send your upgrade link.</p>
     </details>
     <details>
       <summary>Are placements or job shortlists guaranteed?</summary>
-      <p>No. Re:Set Edge equips you with practical skills, templates, feedback, and employer visibility — we never promise guaranteed placements or shortlisting.</p>
+      <p>No. Re:Set Edge equips you with practical skills, templates, feedback, and employer visibility &mdash; we never promise guaranteed placements or shortlisting.</p>
     </details>
     <details>
       <summary>How do I access my course or book my calls after paying?</summary>
-      <p>You’ll receive an email right after checkout with your instant access link, onboarding steps, and booking or cohort schedule.</p>
+      <p>You&rsquo;ll receive an email right after checkout with your instant access link, onboarding steps, and booking or cohort schedule.</p>
     </details>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer>
   &copy; 2026 Re:Set &middot; Questions? Email <a href="mailto:hello@yourdailyreset.com" style="text-decoration:underline;">hello@yourdailyreset.com</a>
