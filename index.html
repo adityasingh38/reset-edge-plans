@@ -18,7 +18,6 @@
     --line: #e5e7eb;
     --white: #ffffff;
   }
-  html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     color: var(--ink);
@@ -41,7 +40,6 @@
     padding: 12px 24px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
   }
   .creator {
     display: flex;
@@ -67,23 +65,12 @@
     font-weight: 700;
     color: var(--ink);
   }
-  .nav-links {
-    display: flex;
-    gap: 20px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .nav-links a:hover { color: var(--ink); }
-  @media (max-width: 600px) {
-    .nav-links { display: none; }
-  }
 
   /* Main centered storefront wrapper */
   .wrap {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 24px 24px 0;
+    padding: 24px 24px 56px;
   }
 
   /* Exact purple Storefront banner */
@@ -92,7 +79,7 @@
     border-radius: 12px;
     overflow: hidden;
     background: var(--purple);
-    margin-bottom: 36px;
+    margin-bottom: 32px;
     box-shadow: 0 4px 18px rgba(142, 101, 231, 0.12);
   }
   .banner img {
@@ -104,7 +91,7 @@
   }
   @media (min-width: 768px) {
     .banner img {
-      max-height: 460px;
+      max-height: 420px;
       object-fit: contain;
       background: var(--purple);
     }
@@ -118,35 +105,38 @@
     margin-bottom: 18px;
     letter-spacing: -0.01em;
   }
-  .section-sub {
-    font-size: 14px;
-    color: var(--muted);
-    margin-top: -12px;
-    margin-bottom: 20px;
-  }
 
-  /* Storefront 3-card row (flush with banner width!) */
+  /* Storefront 3-card row (flush with banner width) */
   .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     align-items: stretch;
   }
-  @media (max-width: 820px) {
+  @media (max-width: 860px) {
     .cards { grid-template-columns: 1fr; }
   }
   .card {
     background: var(--white);
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 12px 12px 16px;
+    padding: 12px 14px 16px;
     display: flex;
     flex-direction: column;
-    transition: box-shadow 0.15s ease, transform 0.15s ease;
+    position: relative;
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
   }
   .card:hover {
-    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+    box-shadow: 0 10px 28px rgba(17, 24, 39, 0.09);
     transform: translateY(-2px);
+    border-color: #d1d5db;
+  }
+  .card.featured {
+    border: 1.5px solid var(--purple);
+  }
+  .card.featured:hover {
+    border-color: var(--purple);
+    box-shadow: 0 12px 30px rgba(142, 101, 231, 0.16);
   }
   .thumb {
     width: 100%;
@@ -155,6 +145,7 @@
     overflow: hidden;
     background: #f3f4f6;
     margin-bottom: 14px;
+    position: relative;
   }
   .thumb img {
     width: 100%;
@@ -162,27 +153,96 @@
     object-fit: cover;
     display: block;
   }
+  .badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .badge-limited {
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    border: 1px solid #d1d5db;
+  }
+  .badge-best {
+    background: var(--purple);
+    color: var(--white);
+  }
   .card-title {
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--ink);
     line-height: 1.38;
     margin-bottom: 8px;
-    padding: 0 4px;
+    padding: 0 2px;
+  }
+  .card-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 0 2px;
   }
   .card-price {
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 20px;
+    font-weight: 800;
     color: var(--ink);
-    margin-bottom: 4px;
-    padding: 0 4px;
   }
-  .card-note {
-    font-size: 12.5px;
+  .card-term {
+    font-size: 12px;
     color: var(--muted);
+    font-weight: 500;
+  }
+  .card-features {
+    list-style: none;
+    border-top: 1px solid #f3f4f6;
+    padding: 10px 2px 0;
     margin-bottom: 14px;
-    padding: 0 4px;
+    font-size: 12.8px;
+    line-height: 1.42;
+    color: var(--body);
     flex: 1;
+  }
+  .card-features li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 4.5px 0;
+  }
+  .chk {
+    color: #0f766e;
+    font-weight: 800;
+    flex-shrink: 0;
+    font-size: 12.5px;
+    margin-top: 1px;
+  }
+  .cross {
+    color: #9ca3af;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 12.5px;
+    margin-top: 1px;
+  }
+  .card-features li.dim {
+    color: #9ca3af;
+  }
+  .card-foot-note {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: #f9fafb;
+    border-radius: 6px;
+    padding: 7px 9px;
+    margin-bottom: 14px;
+    line-height: 1.38;
+  }
+  .card.featured .card-foot-note {
+    background: var(--purple-soft);
+    color: #4c1d95;
   }
   .buy-btn {
     display: block;
@@ -195,7 +255,7 @@
     color: var(--orange);
     font-size: 14px;
     font-weight: 600;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
   .buy-btn:hover {
     background: var(--orange);
@@ -209,113 +269,6 @@
     background: var(--orange-hover);
     border-color: var(--orange-hover);
   }
-
-  /* Upgrade bar */
-  .upgrade-note {
-    margin-top: 22px;
-    background: var(--purple-soft);
-    border: 1px solid #dfd3fa;
-    border-left: 4px solid var(--purple);
-    border-radius: 8px;
-    padding: 14px 18px;
-    font-size: 13.5px;
-    color: var(--body);
-  }
-  .upgrade-note strong { color: var(--ink); }
-
-  /* Sections below cards */
-  .block {
-    margin-top: 48px;
-  }
-
-  /* Comparison Table */
-  .table-wrap { overflow-x: auto; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    overflow: hidden;
-    font-size: 14px;
-    background: var(--white);
-  }
-  thead th {
-    background: #f9fafb;
-    color: var(--ink);
-    padding: 13px 12px;
-    text-align: center;
-    font-weight: 700;
-    border-bottom: 1px solid var(--line);
-  }
-  thead th:first-child { text-align: left; width: 42%; }
-  thead th.best-col {
-    background: var(--purple);
-    color: var(--white);
-  }
-  tbody td {
-    padding: 11px 12px;
-    text-align: center;
-    border-bottom: 1px solid #f3f4f6;
-    color: var(--body);
-  }
-  tbody td:first-child { text-align: left; font-weight: 500; color: var(--ink); }
-  tbody td.best-col { background: #faf8ff; font-weight: 700; color: var(--ink); }
-  tbody tr:last-child td { border-bottom: none; }
-
-  /* What's Inside cards */
-  .details-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-  @media (max-width: 820px) {
-    .details-grid { grid-template-columns: 1fr; }
-  }
-  .detail-card {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 20px;
-    background: var(--white);
-  }
-  .detail-card.best { border: 1.5px solid var(--purple); }
-  .detail-card h3 { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
-  .detail-card .dprice { font-size: 13px; font-weight: 600; color: var(--orange); margin-bottom: 12px; }
-  .detail-card ul { list-style: none; font-size: 13.5px; color: var(--body); }
-  .detail-card li { padding: 6px 0; border-bottom: 1px solid #f3f4f6; }
-  .detail-card li:last-child { border-bottom: none; }
-  .detail-card li strong { color: var(--ink); }
-
-  /* About */
-  .about {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 28px 30px;
-    background: #fafafa;
-  }
-  .about h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
-  .about p { font-size: 14.5px; color: var(--body); line-height: 1.7; margin-bottom: 12px; }
-  .about .sign { font-weight: 700; color: var(--ink); margin-bottom: 0; }
-
-  /* FAQ */
-  details {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 13px 16px;
-    margin-bottom: 10px;
-    background: var(--white);
-  }
-  summary { font-weight: 600; font-size: 14.5px; color: var(--ink); cursor: pointer; }
-  details p { margin-top: 8px; font-size: 13.5px; color: var(--body); }
-
-  footer {
-    margin-top: 52px;
-    padding: 24px;
-    text-align: center;
-    font-size: 13px;
-    color: var(--muted);
-    border-top: 1px solid var(--line);
-    background: var(--white);
-  }
 </style>
 </head>
 <body>
@@ -326,12 +279,6 @@
       <div class="avatar">re:</div>
       <span class="creator-name">Aakanksha Tangri</span>
     </a>
-    <nav class="nav-links">
-      <a href="#plans">Plans</a>
-      <a href="#compare">Compare</a>
-      <a href="#details">What&rsquo;s Inside</a>
-      <a href="#about">About</a>
-    </nav>
   </div>
 </header>
 
@@ -341,144 +288,77 @@
     <img src="https://tagmango.com/assets/tagmango_banner_16x9-1aadd35ac32d5bb1515967034e0b45b6.png" alt="Building Future-Ready Careers, Leaders, and Workplaces — yourdailyreset.com">
   </div>
 
-  <!-- Exact Storefront 3-Card Row -->
+  <!-- Exact Storefront 3-Card Row with Full Offer Details Inside Each Card -->
   <section id="plans">
     <h1 class="section-title">Choose Your Plan</h1>
     <div class="cards">
+      <!-- Card 1: ₹750 -->
       <div class="card">
         <div class="thumb">
           <img src="https://tagmango.com/publicassets/-bd6e0c4e-91f7-4e21-9bb3-0dcceb2903b6-1b10fe610bc39e787a1fce0f3bf69e18.jpg" alt="Your Career Reset - 1:1 Help with Resumes, Applications & Career Direction">
+          <span class="badge badge-limited">Limited Period</span>
         </div>
         <div class="card-title">Your Career Reset - 1:1 Help with Resumes, Applications &amp; Career Direction</div>
-        <div class="card-price">&#8377;750</div>
-        <div class="card-note">Limited period &middot; Two 15-min 1:1 calls</div>
+        <div class="card-price-row">
+          <span class="card-price">&#8377;750</span>
+          <span class="card-term">one-time</span>
+        </div>
+        <ul class="card-features">
+          <li><span class="chk">&#10003;</span><span><strong>Call 1 (15 min, 1:1):</strong> Bring your resume, open application, or career questions</span></li>
+          <li><span class="chk">&#10003;</span><span><strong>Call 2 (15 min, 1:1):</strong> Review progress, refine applications &amp; map next steps</span></li>
+          <li><span class="chk">&#10003;</span><span>Email booking link sent right after payment</span></li>
+          <li class="dim"><span class="cross">&times;</span><span>Does not include the 3 Re:Set Edge modules</span></li>
+          <li class="dim"><span class="cross">&times;</span><span>Does not include mock interview or simulation</span></li>
+        </ul>
+        <div class="card-foot-note">First come, first served. Separate limited-period offer while 1:1 slots are open.</div>
         <a class="buy-btn" href="https://tagmango.app/2308474628" target="_blank" rel="noopener">Buy now</a>
       </div>
 
+      <!-- Card 2: ₹4,999 -->
       <div class="card">
         <div class="thumb">
           <img src="https://tagmango.com/publicassets/-resetedgestandard-f85bd0458e800fb122775703ad2b0784.png" alt="Re:Set Edge Standard">
         </div>
         <div class="card-title">Re:Set Edge Standard</div>
-        <div class="card-price">&#8377;4,999</div>
-        <div class="card-note">One-time &middot; Lifetime Core + 1 live cohort</div>
+        <div class="card-price-row">
+          <span class="card-price">&#8377;4,999</span>
+          <span class="card-term">one-time &middot; 1 live cohort</span>
+        </div>
+        <ul class="card-features">
+          <li><span class="chk">&#10003;</span><span><strong>All 3 modules (lifetime):</strong> Brand, Interview &amp; First 100 Days + templates &amp; certificate</span></li>
+          <li><span class="chk">&#10003;</span><span>Industry leader spotlights + alumni community (peer support &amp; job leads)</span></li>
+          <li><span class="chk">&#10003;</span><span>Live group coaching + 1 async CV checklist review</span></li>
+          <li><span class="chk">&#10003;</span><span><strong>Mock interview with detailed video feedback</strong></span></li>
+          <li class="dim"><span class="cross">&times;</span><span>No First Job Simulation, 1:1 reviews, or employer network</span></li>
+        </ul>
+        <div class="card-foot-note">Upgrade to &#8377;9,999 anytime by paying only the &#8377;5,000 difference.</div>
         <a class="buy-btn" href="https://tagmango.app/b6f4a06b1d" target="_blank" rel="noopener">Buy now</a>
       </div>
 
+      <!-- Card 3: ₹9,999 -->
       <div class="card featured">
         <div class="thumb">
           <img src="https://tagmango.com/publicassets/-resetedgepremium-874982943e40dc165824d94d436c5079.png" alt="Re:Set Edge Premium">
+          <span class="badge badge-best">Best Value</span>
         </div>
         <div class="card-title">Re:Set Edge Premium</div>
-        <div class="card-price">&#8377;9,999</div>
-        <div class="card-note">Best value &middot; Simulation, 1:1 &amp; employer access</div>
+        <div class="card-price-row">
+          <span class="card-price">&#8377;9,999</span>
+          <span class="card-term">one-time &middot; 1 live cohort</span>
+        </div>
+        <ul class="card-features">
+          <li><span class="chk">&#10003;</span><span><strong>Everything in &#8377;4,999</strong> (lifetime Core, coaching, CV checklist &amp; video mock)</span></li>
+          <li><span class="chk">&#10003;</span><span><strong>The First Job Simulation:</strong> live graded sprint + scorecard</span></li>
+          <li><span class="chk">&#10003;</span><span><strong>1:1 support</strong> + full application &amp; resume reviews</span></li>
+          <li><span class="chk">&#10003;</span><span>Accountability pods with weekly peer rhythm</span></li>
+          <li><span class="chk">&#10003;</span><span><strong>Priority access</strong> to Re:Set&rsquo;s employer network</span></li>
+        </ul>
+        <div class="card-foot-note">Complete placement readiness. &#8377;750 diagnostic calls are separate.</div>
         <a class="buy-btn" href="https://tagmango.app/6e685740ba" target="_blank" rel="noopener">Buy now</a>
       </div>
     </div>
-
-    <div class="upgrade-note">
-      <strong>Upgrade anytime without paying twice:</strong> Start with <strong>&#8377;4,999</strong> and move to <strong>&#8377;9,999</strong> later by paying only the &#8377;5,000 difference. <em>Note: The &#8377;750 diagnostic calls are a separate limited-period offer and are not bundled inside &#8377;9,999.</em>
-    </div>
-  </section>
-
-  <!-- Full Comparison Table -->
-  <section class="block" id="compare">
-    <h2 class="section-title">Side-by-Side Comparison</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>What Is Included</th>
-            <th>&#8377;750</th>
-            <th>&#8377;4,999</th>
-            <th class="best-col">&#8377;9,999 (Best Value)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>2 &times; 15-min 1:1 diagnostic calls (limited period)</td><td>&#10003;</td><td></td><td class="best-col"></td></tr>
-          <tr><td>All 3 modules (Brand, Interview, First 100 Days) + templates + certificate</td><td></td><td>&#10003;</td><td class="best-col">&#10003;</td></tr>
-          <tr><td>Industry leader spotlights + alumni community (peer support &amp; job leads)</td><td></td><td>&#10003;</td><td class="best-col">&#10003;</td></tr>
-          <tr><td>Live group coaching + 1 async CV checklist</td><td></td><td>&#10003;</td><td class="best-col">&#10003;</td></tr>
-          <tr><td>Mock interview with detailed video feedback</td><td></td><td>&#10003;</td><td class="best-col">&#10003;</td></tr>
-          <tr><td><strong>The First Job Simulation</strong> (live graded sprint + scorecard)</td><td></td><td></td><td class="best-col">&#10003;</td></tr>
-          <tr><td>1:1 support + full application &amp; resume reviews</td><td></td><td></td><td class="best-col">&#10003;</td></tr>
-          <tr><td>Accountability pods + priority employer network access</td><td></td><td></td><td class="best-col">&#10003;</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- Full Package Details -->
-  <section class="block" id="details">
-    <h2 class="section-title">What&rsquo;s Inside Each Package</h2>
-    <p class="section-sub">Exact breakdown of what happens right after you enroll.</p>
-    <div class="details-grid">
-      <div class="detail-card">
-        <h3>Your Career Reset</h3>
-        <div class="dprice">&#8377;750 &middot; Limited Period &middot; One-Time</div>
-        <ul>
-          <li><strong>Call 1 (15 min, 1:1):</strong> Bring your resume, an open application, or career questions. Leave with clear next steps.</li>
-          <li><strong>Call 2 (15 min, 1:1):</strong> Pick up where you left off to review progress, refine an application, or map what&rsquo;s next.</li>
-          <li><strong>Booking:</strong> Email link sent immediately after payment. First come, first served.</li>
-        </ul>
-      </div>
-      <div class="detail-card">
-        <h3>Re:Set Edge Standard</h3>
-        <div class="dprice">&#8377;4,999 &middot; One-Time &middot; 1 Live Cohort</div>
-        <ul>
-          <li><strong>3 Core Modules (Lifetime):</strong> Craft Your Personal Brand, Win the Interview, and The First 100 Days &mdash; plus templates &amp; certificate.</li>
-          <li><strong>Community &amp; Spotlights:</strong> Industry leader spotlights plus alumni community for peer support and job leads.</li>
-          <li><strong>Live Practice:</strong> Group coaching sessions, 1 async CV checklist review, and 1 mock interview with detailed video feedback.</li>
-          <li><strong>Upgrade Option:</strong> Move to &#8377;9,999 anytime by paying only the &#8377;5,000 difference.</li>
-        </ul>
-      </div>
-      <div class="detail-card best">
-        <h3>Re:Set Edge Premium</h3>
-        <div class="dprice">&#8377;9,999 &middot; Best Value &middot; One-Time</div>
-        <ul>
-          <li><strong>Everything in &#8377;4,999:</strong> Lifetime Core modules, templates, certificate, spotlights, community, live coaching &amp; video mock interview.</li>
-          <li><strong>The First Job Simulation:</strong> Live graded workplace sprint with vague briefs, curveballs, blunt feedback &amp; scorecard.</li>
-          <li><strong>1:1 Reviews &amp; Support:</strong> Personalised application and resume reviews tailored to the roles you target.</li>
-          <li><strong>Pods &amp; Employer Access:</strong> Small accountability pods plus priority access to Re:Set&rsquo;s employer network.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Me -->
-  <section class="block" id="about">
-    <div class="about">
-      <h2>About Me</h2>
-      <p>I&rsquo;m a journalist turned entrepreneur and curriculum author, and the founder of Re:Set, a well-being, career-readiness and leadership development organisation. At Re:Set, we work with some of the world&rsquo;s leading companies and universities to build resilient, mentally fit and future-ready teams and talent. I&rsquo;m also the author of Inner Edge, India&rsquo;s first comprehensive mental health and well-being textbook series for Grades 1 to 8. I&rsquo;m a Forbes Middle East 30 Under 30 honouree, a Raisina Young Fellow and a certified leadership coach to Fortune 500 CEOs. I began my career with VICE News and CNN&rsquo;s Fareed Zakaria GPS, covering leaders including Barack Obama and Justin Trudeau, and I&rsquo;m a graduate of Columbia University and the University of Toronto.</p>
-      <p class="sign">Let&rsquo;s get you hire-ready.</p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="block">
-    <h2 class="section-title">Frequently Asked Questions</h2>
-    <details>
-      <summary>Are these one-time payments or subscriptions?</summary>
-      <p>All plans are one-time payments with lifetime access to the self-paced Core modules. Live components (group coaching, mock interview, simulation, and 1:1 reviews) cover 1 cohort.</p>
-    </details>
-    <details>
-      <summary>What if I buy &#8377;4,999 first and want to upgrade later?</summary>
-      <p>You only pay the &#8377;5,000 difference to move to &#8377;9,999 &mdash; never the full price twice. Email hello@yourdailyreset.com and we&rsquo;ll send your upgrade link.</p>
-    </details>
-    <details>
-      <summary>Are placements or job shortlists guaranteed?</summary>
-      <p>No. Re:Set Edge equips you with practical skills, templates, feedback, and employer visibility &mdash; we never promise guaranteed placements or shortlisting.</p>
-    </details>
-    <details>
-      <summary>How do I access my course or book my calls after paying?</summary>
-      <p>You&rsquo;ll receive an email right after checkout with your instant access link, onboarding steps, and booking or cohort schedule.</p>
-    </details>
   </section>
 </main>
-
-<footer>
-  &copy; 2026 Re:Set &middot; Questions? Email <a href="mailto:hello@yourdailyreset.com" style="text-decoration:underline;">hello@yourdailyreset.com</a>
-</footer>
 
 </body>
 </html>
